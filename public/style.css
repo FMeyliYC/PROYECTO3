@@ -1,0 +1,143 @@
+/* --- Variables Globales y Reseteo --- */
+:root {
+    --primary-bg: #1a1a2e; /* Fondo principal oscuro */
+    --secondary-bg: #16213e; /* Fondo del contenedor del chat */
+    --tertiary-bg: #0f3460; /* Fondo del área de mensajes */
+    --accent-color: #e94560; /* Color de acento para títulos y bordes */
+    --text-primary: #ffffff; /* Texto principal */
+    --text-secondary: #a9a9a9; /* Texto secundario o placeholders */
+    --message-bg: #2c3e50; /* Fondo de los mensajes */
+    --font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 1rem;
+}
+
+/* --- Contenedor Principal del Chat --- */
+#chat {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo para pantallas grandes */
+    height: 90vh; /* Altura para ocupar la mayor parte de la pantalla */
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Oculta cualquier desbordamiento de los hijos */
+}
+
+/* --- Título --- */
+.title {
+    text-align: center;
+    padding: 1rem;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: rgba(0,0,0,0.2);
+}
+
+/* --- Inputs y Textarea --- */
+#username, #writing-message {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    background-color: var(--tertiary-bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+#username {
+    border-bottom: 2px solid var(--accent-color);
+    border-radius: 12px 12px 0 0;
+}
+
+#username::placeholder, #writing-message::placeholder {
+    color: var(--text-secondary);
+}
+
+#username:focus, #writing-message:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-color);
+}
+
+/* --- Área de Mensajes --- */
+#messages {
+    flex-grow: 1; /* Hace que esta área ocupe todo el espacio disponible */
+    padding: 1.5rem;
+    background-color: var(--tertiary-bg);
+    overflow-y: auto; /* Habilita el scroll vertical cuando sea necesario */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espacio entre mensajes */
+}
+
+/* Estilo de la barra de scroll (Opcional, pero mejora la estética) */
+#messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+#messages::-webkit-scrollbar-track {
+    background: var(--secondary-bg);
+}
+
+#messages::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 20px;
+    border: 2px solid var(--secondary-bg);
+}
+
+/* --- Mensajes Individuales --- */
+.message {
+    padding: 0.75rem 1rem;
+    background-color: var(--message-bg);
+    border-radius: 10px;
+    max-width: 80%; /* Los mensajes no ocupan todo el ancho */
+    align-self: flex-start; /* Alinea los mensajes a la izquierda */
+    word-wrap: break-word; /* Rompe palabras largas para evitar desbordamiento */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* --- Indicador "Escribiendo..." --- */
+#writing {
+    padding: 0.5rem 1.5rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    height: 30px; /* Altura fija para evitar saltos en la interfaz */
+    transition: opacity 0.3s ease;
+}
+
+/* --- Área de escritura del mensaje --- */
+#writing-message {
+    border-top: 2px solid var(--primary-bg);
+    min-height: 60px; /* Altura mínima */
+    resize: none; /* Evita que el usuario cambie el tamaño */
+}
+
+/* --- Media Queries para Responsividad --- */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+
+    #chat {
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+    }
+}
